@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "摘录本",
+  "version": "2.0",
+  "description": "划词后一键记录到 Obsidian，支持批注和标签",
+  "permissions": ["contextMenus", "storage", "activeTab"],
+  "host_permissions": [
+    "http://localhost:8000/*",
+    "https://api.dictionaryapi.dev/*",
+    "https://en.wiktionary.org/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png"
+    }
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+K",
+        "mac": "Command+Shift+K"
+      },
+      "description": "打开摘录本（快速记录）"
+    }
+  }
+}

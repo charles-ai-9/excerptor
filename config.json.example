@@ -1,0 +1,6 @@
+{
+  "vault_path": "/Users/yourname/your-obsidian-vault",
+  "daily_dir": "Daily",
+  "preset_tags": ["tech", "pm", "english", "idea", "design", "growth"],
+  "server_port": 8000
+}

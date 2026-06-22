@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { width: 380px; font-family: -apple-system, sans-serif; margin: 0; padding: 0; }
+    .header { padding: 12px 14px 0; font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+    
+    /* 快速记录 */
+    .capture { padding: 10px 14px; border-bottom: 1px solid #eee; }
+    .capture-text { width: 100%; min-height: 56px; border: 1px solid #ddd; border-radius: 6px; padding: 8px; font-size: 13px; resize: vertical; box-sizing: border-box; }
+    .capture-text:focus { outline: none; border-color: #3498db; }
+    .capture-row { margin-top: 6px; }
+    .capture-label { font-size: 11px; color: #888; margin-bottom: 3px; }
+    .capture-comment { width: 100%; border: 1px solid #ddd; border-radius: 6px; padding: 6px 8px; font-size: 12px; box-sizing: border-box; }
+    .capture-comment:focus { outline: none; border-color: #3498db; }
+    .capture-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+    .tag-btn { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: 11px; border: 1px solid #ddd; background: #f5f5f5; color: #666; cursor: pointer; user-select: none; }
+    .tag-btn.selected { background: #3498db; color: #fff; border-color: #3498db; }
+    .tag-custom { border: 1px solid #ddd; border-radius: 12px; padding: 2px 10px; font-size: 11px; width: 90px; }
+    .tag-custom:focus { outline: none; border-color: #3498db; }
+    .save-btn { margin-top: 8px; padding: 6px 0; width: 100%; border: none; border-radius: 6px; background: #27ae60; color: #fff; font-size: 13px; cursor: pointer; }
+    .save-btn:hover { background: #219a52; }
+    .save-feedback { font-size: 12px; margin-top: 4px; text-align: center; }
+    .toggle-row { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 12px; color: #888; cursor: pointer; user-select: none; }
+    .toggle-row input { display: none; }
+    .toggle-track { width: 30px; height: 16px; background: #ddd; border-radius: 8px; position: relative; transition: background .2s; flex-shrink: 0; }
+    .toggle-track::after { content: ""; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; background: #fff; border-radius: 50%; transition: left .2s; }
+    .toggle-row input:checked + .toggle-track { background: #3498db; }
+    .toggle-row input:checked + .toggle-track::after { left: 16px; }
+    
+    /* 最近记录 */
+    .recent-header { padding: 10px 14px 4px; font-size: 12px; color: #999; }
+    .recent-list { font-size: 13px; max-height: 260px; overflow-y: auto; }
+    .item { padding: 8px 14px; border-bottom: 1px solid #f5f5f5; }
+    .item:last-child { border: none; }
+    .txt { font-weight: 500; color: #2c3e50; font-size: 13px; }
+    .meta { font-size: 11px; color: #999; margin-top: 2px; }
+    .tag-badge { display: inline-block; padding: 1px 6px; border-radius: 8px; font-size: 10px; background: #e8f0fe; color: #1967d2; margin-right: 2px; }
+    .empty { color: #aaa; font-size: 12px; padding: 20px 0; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="header">📝 摘录本</div>
+
+  <!-- 快速记录卡片 -->
+  <div class="capture">
+    <textarea class="capture-text" id="captureText" placeholder="📝 记录灵感 / 想法 / 文字… 支持任意内容"></textarea>
+    
+    <div class="capture-row">
+      <div class="capture-label">💬 批注（可选）</div>
+      <input class="capture-comment" id="captureComment" placeholder="为什么记这个？">
+    </div>
+
+    <div class="capture-row">
+      <div class="capture-label">🏷️ 标签</div>
+      <div class="capture-tags" id="captureTags"></div>
+    </div>
+
+    <label class="toggle-row">
+      <input type="checkbox" id="sourceToggle">
+      <span class="toggle-track"></span>
+      <span>🔗 记录来源页面</span>
+    </label>
+
+    <button class="save-btn" id="saveBtn">✅ 保存</button>
+    <div class="save-feedback" id="saveFeedback"></div>
+  </div>
+
+  <!-- 最近记录 -->
+  <div class="recent-header">📋 最近记录</div>
+  <div class="recent-list" id="recentList"><div class="empty">暂无记录</div></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
